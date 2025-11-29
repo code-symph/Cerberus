@@ -1,20 +1,44 @@
 # Cerberus
 
-Cerberus 是一个自动化渗透测试工具，采用 Python + C++ 混合架构进行开发。
+![Status](https://img.shields.io/badge/Status-Development-orange)
+![Python](https://img.shields.io/badge/Python-3.13%2B-blue)
+![C++](https://img.shields.io/badge/C%2B%2B-17-blue)
+![License](https://img.shields.io/badge/License-GPLv3-green)
 
-## 简介
+Cerberus 是一个**全面的自动化渗透测试平台**，采用 Python + C++ 混合架构进行开发。它结合了 C++ 的高性能网络处理能力和 Python 的灵活扩展性，旨在为安全研究人员、工程师和学生提供强大的测试工具。
 
-Cerberus 旨在简化和自动化渗透测试过程。项目使用 Python 作为主要接口，并通过 pybind11 集成 C++ 核心模块以实现高性能。目前项目处于早期开发阶段。
+## 📚 文档
 
-## 依赖要求
+我们提供了详细的文档来帮助你使用和开发 Cerberus：
+
+- **项目概览**
+    - [开发计划与路线图](docs/development_plan.md): 了解我们的愿景和未来 6 个月的规划。
+    - [系统架构](docs/architecture.md): 深入了解 Python/C++ 混合架构设计。
+
+- **用户指南**
+    - [快速入门](docs/quick_start.md): 5 分钟上手指南。
+    - [用户手册](docs/user_guide.md): 完整的安装和使用说明。
+    - [常见问题 (FAQ)](docs/faq.md): 常见问题解答。
+
+- **开发者资源**
+    - [贡献指南](CONTRIBUTING.md): 如何参与项目开发。
+    - [代码规范](docs/coding_standards.md): Python 和 C++ 编码标准。
+    - [Python API](docs/api/python_api.md): 插件开发接口参考。
+    - [C++ API](docs/api/cpp_api.md): 核心引擎接口参考。
+
+## 🚀 简介
+
+Cerberus 旨在简化和自动化渗透测试过程。项目使用 Python 作为主要接口，并通过 pybind11 集成 C++ 核心模块以实现高性能。
+
+## 🛠️ 依赖要求
 
 - Python 3.13+
 - CMake 3.20+
-- C++ 编译器（支持 C++11 或更高版本）
+- C++ 编译器 (GCC/Clang, 支持 C++17)
 - pybind11
-- Poetry（用于依赖管理）
+- Poetry (用于依赖管理)
 
-## 安装
+## 📦 安装
 
 ### 1. 克隆仓库
 
@@ -56,7 +80,7 @@ poetry run pip install scikit-build-core pybind11
 poetry run pip install -e . --no-build-isolation
 ```
 
-## 使用
+## 💻 使用
 
 安装完成后，可以使用以下命令运行工具：
 
@@ -72,44 +96,11 @@ Connection to C++ core established: Hello, Operator from C++!
 Tool is now ready for commands...
 ```
 
-## 开发
+## 🤝 贡献
 
-### 项目结构
+欢迎提交 Pull Request！请在提交前阅读 [贡献指南](CONTRIBUTING.md)。
 
-```
-Cerberus/
-├── cerberus/           # Python 包目录
-│   ├── __init__.py     # 包初始化（导入 C++ 扩展）
-│   └── main.py         # 主入口点
-├── cpp/                # C++ 源代码
-│   ├── include/        # C++ 头文件
-│   ├── src/            # C++ 源文件
-│   │   ├── cerberus.cpp    # 核心 C++ 实现
-│   │   └── bindings.cpp    # pybind11 绑定
-│   └── CMakeLists.txt      # C++ 构建配置
-├── tests/              # 测试代码目录
-├── CMakeLists.txt      # 主 CMake 配置文件
-└── pyproject.toml      # 项目配置和依赖管理
-```
-
-### 重新编译 C++ 扩展
-
-如果修改了 C++ 代码，需要重新安装以触发重新编译：
-
-```bash
-poetry run pip install -e . --no-build-isolation --force-reinstall --no-deps
-```
-
-## 技术栈
-
-- **Python 3.13**: 主要开发语言
-- **C++**: 高性能核心模块
-- **pybind11**: Python/C++ 绑定库
-- **CMake**: C++ 构建系统
-- **scikit-build-core**: Python 包构建后端
-- **Poetry**: Python 依赖管理
-
-## 许可证
+## 📄 许可证
 
 本项目采用 GPL-3.0 许可证。详见 [LICENSE](LICENSE) 文件。
 
