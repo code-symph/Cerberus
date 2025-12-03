@@ -38,47 +38,103 @@ Cerberus 旨在简化和自动化渗透测试过程。项目使用 Python 作为
 - pybind11
 - Poetry (用于依赖管理)
 
-## 📦 安装
+## 📦 安装与部署
 
-### 1. 克隆仓库
+Cerberus 提供**三种**部署方式，任选其一：
+
+### 🚢 方式 1: 容器化部署（推荐，开箱即用）
+
+使用 Podman 或 Docker，无需安装任何依赖：
+
+```bash
+# 克隆仓库
+git clone https://github.com/code-symph/Cerberus.git
+cd Cerberus
+
+# 构建容器镜像（自动检测 Podman/Docker）
+./scripts/build-container.sh
+
+# 运行容器
+podman run --rm -it cerberus:latest
+# 或使用 Docker: docker run --rm -it cerberus:latest
+```
+
+> **提示**: Podman 是 Docker 的现代替代品，无需守护进程，更安全。推荐安装：
+> - Arch Linux: `sudo pacman -S podman`
+> - Ubuntu/Debian: `sudo apt install podman`
+> - macOS: `brew install podman`
+
+---
+
+### 📦 方式 2: 独立二进制文件（一键运行）
+
+下载预编译的二进制文件，或自行构建：
+
+```bash
+# 克隆仓库
+git clone https://github.com/code-symph/Cerberus.git
+cd Cerberus
+
+# 一键构建二进制文件
+./scripts/build-binary.sh
+
+# 运行独立可执行文件
+./dist/cerberus
+```
+
+构建完成后，`dist/cerberus` 文件可以复制到任何地方运行，无需 Python 环境。
+
+---
+
+### 🛠️ 方式 3: 传统开发环境（适合贡献者）
+
+<details>
+<summary>点击展开传统安装步骤</summary>
+
+#### 1. 克隆仓库
 
 ```bash
 git clone https://github.com/code-symph/Cerberus.git
 cd Cerberus
 ```
 
-### 2. 安装构建依赖
-
-确保系统中已安装 CMake 和 C++ 编译器。
+#### 2. 安装系统依赖
 
 **Arch Linux:**
 ```bash
-sudo pacman -S cmake gcc
+sudo pacman -S cmake gcc python
 ```
 
 **Ubuntu/Debian:**
 ```bash
-sudo apt install cmake g++
+sudo apt install cmake g++ python3 python3-pip
 ```
 
 **macOS:**
 ```bash
-brew install cmake
+brew install cmake python
 ```
 
-### 3. 安装 Python 依赖并构建项目
+#### 3. 安装 Python 依赖并构建
 
-本项目使用 Poetry 进行依赖管理，并使用 scikit-build-core 自动构建 C++ 扩展模块。
+本项目使用 Poetry 进行依赖管理：
 
-首先安装构建依赖：
 ```bash
+# 安装构建依赖
 poetry run pip install scikit-build-core pybind11
-```
 
-然后以开发模式安装项目（会自动编译 C++ 扩展）：
-```bash
+# 以开发模式安装（会自动编译 C++ 扩展）
 poetry run pip install -e . --no-build-isolation
 ```
+
+#### 4. 运行
+
+```bash
+poetry run cerberus
+```
+
+</details>
+
 
 ## 💻 使用
 
