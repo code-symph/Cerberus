@@ -11,7 +11,7 @@ find_package(pybind11 REQUIRED)
 add_subdirectory(cpp)
 
 pybind11_add_module(_cerberus
-    "${CMAKE_CURRENT_LIST_DIR}/cpp/src/bindings.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/cpp/src/bindings/bindings.cpp"
 )
 
 target_link_libraries(_cerberus PRIVATE cerberus_core)

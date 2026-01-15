@@ -46,6 +46,7 @@
 - 遵循现代 C++ (C++17) 风格。
 - 类名使用 `PascalCase`，变量和函数使用 `snake_case` 或 `camelCase` (保持一致)。
 - 头文件使用 `#pragma once`。
+- **注释**: 只允许使用 `/**/` 风格，禁止使用 `//`。
 
 ## 提交 Pull Request
 

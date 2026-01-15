@@ -38,6 +38,7 @@ def connect_to_target(ip: str, port: int) -> bool:
 ### 风格指南
 - 缩进：4 个空格。
 - 大括号：K&R 风格或 Allman 风格 (保持文件内一致)。
+- **注释风格**: 严禁使用 `//` 进行注释。所有注释必须使用 `/**/` 风格 (包括单行注释)。
 
 ### 命名约定
 - **类名**: `PascalCase` (e.g., `NetworkScanner`)
